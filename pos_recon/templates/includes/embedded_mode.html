@@ -1,0 +1,58 @@
+{# When a portal page is shown inside the IITB Kinetic hub (an iframe), drop the page's own
+   header chrome, footer and background so it blends in. Standalone use is unchanged. #}
+<script>
+	try { if (window.self !== window.top) document.documentElement.classList.add("embedded"); }
+	catch (e) { document.documentElement.classList.add("embedded"); }
+</script>
+<style>
+	html.embedded body { background: transparent !important; min-height: 0; }
+	html.embedded main { background: transparent !important; padding-top: 24px; }
+
+	/* Only when the hub asks for it (message flag hideHeader): hide the page's own header
+	   completely, including the Home link (the hub sidebar has the home entry). */
+	html.kinetic-hide-header header,
+	html.kinetic-hide-header .brand-header,
+	html.kinetic-hide-header .accent-bar,
+	html.kinetic-hide-header footer { display: none !important; }
+	html.kinetic-hide-header main { padding-top: 0; }
+</style>
+
+{# Theme from the IITB Kinetic hub. The hub posts CSS variables ("kinetic:theme"); only a fixed
+   allowlist of variables is applied, and only when the message comes from the parent window. #}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
+<style>
+	html.embedded body { font-family: var(--font, "DM Sans", "Noto Sans Devanagari", sans-serif); color: var(--text); }
+	html.embedded .card, html.embedded .menu a, html.embedded section.card { background: var(--card-bg, #fff); }
+	html.embedded .menu a { border-color: var(--border); }
+</style>
+<script>
+	(function () {
+		if (window.self === window.top) return;
+		var ALLOWED = ["--brand", "--brand-dark", "--brand-soft", "--text", "--muted", "--border", "--field", "--card-bg", "--font"];
+		var SAFE = /^[#a-zA-Z0-9 ,.%()'"_-]+$/;
+		window.addEventListener("message", function (e) {
+			if (e.source !== window.parent || !e.data) return;
+			// Hub's back arrow: step back inside this app instead of leaving to the hub home.
+			if (e.data.type === "kinetic:back") { history.back(); return; }
+			if (e.data.type !== "kinetic:theme") return;
+			var root = document.documentElement;
+			ALLOWED.forEach(function (k) {
+				var v = e.data.vars && e.data.vars[k];
+				if (typeof v === "string" && SAFE.test(v)) root.style.setProperty(k, v);
+			});
+			root.setAttribute("data-kinetic-mode", e.data.mode === "dark" ? "dark" : "light");
+			root.classList.toggle("kinetic-hide-header", e.data.hideHeader === true);
+		});
+		// Tell the hub which sidebar sections this user may open (Frappe decides; the hub only hides the rest).
+		function sendSections() {
+			fetch("/api/method/pos_recon.pos_reconciliation.portal_menu.get_my_sections", { credentials: "same-origin" })
+				.then(function (r) { return r.ok ? r.json() : null; })
+				.then(function (d) {
+					if (d && Array.isArray(d.message)) window.parent.postMessage({ type: "kinetic:sections", sections: d.message }, "*");
+				})
+				.catch(function () {});
+		}
+		function ready() { window.parent.postMessage({ type: "kinetic:ready", path: location.pathname }, "*"); sendSections(); }
+		if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
+	})();
+</script>

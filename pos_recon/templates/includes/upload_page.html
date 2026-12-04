@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{ upload.title }}</title>
+	<link rel="icon" href="/assets/pos_recon/images/portal_logo.png">
+	<link rel="stylesheet" href="/assets/frappe/css/fonts/inter/inter.css">
+	<link rel="stylesheet" href="/assets/pos_recon/css/portal.css?v={{ asset_version }}">
+	<link rel="stylesheet" href="/assets/pos_recon/css/upload.css?v={{ asset_version }}">
+	{% include "pos_recon/templates/includes/embedded_mode.html" %}
+</head>
+<body>
+	{% include "pos_recon/templates/includes/portal_header.html" %}
+
+	<main>
+		<div class="content">
+			<nav class="tabs">
+				{% for tab in upload.tabs %}
+				<a class="tab {{ 'active' if tab.active }}" href="{{ tab.url }}">{{ tab.label }}</a>
+				{% endfor %}
+			</nav>
+
+			<section class="card">
+				{% if can_upload %}
+				<form id="upload-form" class="upload-form">
+					<label for="statement-file">{{ upload.title }}</label>
+					<input type="file" id="statement-file" accept=".csv,.xlsx" required>
+					<p class="hint">{{ upload.hint }}</p>
+					<button class="btn" id="upload-btn" type="submit">{{ _("Upload") }}</button>
+					<p id="status" class="status" role="status"></p>
+				</form>
+				<ul class="notes">
+					{% for note in upload.notes %}<li>{{ note }}</li>{% endfor %}
+				</ul>
+				{% else %}
+				<p class="status error">{{ _("You do not have permission to upload here.") }}</p>
+				{% endif %}
+			</section>
+		</div>
+	</main>
+
+	<footer>© IIT Bombay · {{ _("QR & POS Receipt Portal") }}</footer>
+
+	<script>window.POS_UPLOAD = { csrfToken: "{{ csrf_token }}", method: "{{ upload.method }}", redirect: "{{ upload.redirect or '' }}" };</script>
+	<script src="/assets/pos_recon/js/upload.js?v={{ asset_version }}"></script>
+</body>
+</html>

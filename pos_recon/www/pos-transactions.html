@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{ _("POS Transactions") }}</title>
+	<link rel="icon" href="/assets/pos_recon/images/portal_logo.png">
+	<link rel="stylesheet" href="/assets/frappe/css/fonts/inter/inter.css">
+	<link rel="stylesheet" href="/assets/pos_recon/css/transactions.css?v={{ asset_version }}">
+	<link rel="stylesheet" href="/assets/pos_recon/css/receipt.css?v={{ asset_version }}">
+	{% include "pos_recon/templates/includes/embedded_mode.html" %}
+</head>
+<body>
+	<div class="topbar">
+		<h1>{{ _("POS Transactions") }}</h1>
+		<button class="btn btn-primary" id="apply-btn">
+			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+			{{ _("Apply") }}
+		</button>
+	</div>
+
+	<main>
+		<div class="card">
+			<header class="brand-header">
+				<div class="brand-left">
+					<div class="logo-placeholder">{{ _("Add Logo here") }}</div>
+					<div class="institute">
+						<span>भारतीय तंत्रज्ञान मुंबई</span>
+						<span>भारतीय प्रौद्योगिकी संस्थान मुंबई</span>
+						<span>Indian Institute of Technology Bombay</span>
+					</div>
+				</div>
+				<div class="brand-right">
+					<a href="/pos-portal" class="portal-title">{{ _("QR & POS Receipt Portal") }}</a>
+					<nav class="user-bar">
+						<a href="/pos-portal">{{ _("Home") }}</a>
+						<span class="user-chip"><span class="avatar">{{ initials }}</span>{{ full_name }}</span>
+						<a href="/logout">{{ _("Logout") }}</a>
+					</nav>
+				</div>
+			</header>
+			<div class="accent-bar"></div>
+
+			<section id="list-pane">
+				<div class="filters">
+					<div class="filter-row">
+						<input type="text" id="from-date" placeholder="{{ _('From') }}" aria-label="{{ _('From') }}">
+						<input type="text" id="to-date" placeholder="{{ _('To') }}" aria-label="{{ _('To') }}">
+						<select id="fy-select" aria-label="{{ _('Financial year') }}"><option value="">{{ _("Select FY Year") }}</option></select>
+					</div>
+					<div class="pills" id="status-filter">
+						<label><input type="radio" name="status" value="Pending" checked><span>{{ _("Pending") }}</span></label>
+						<label><input type="radio" name="status" value="InProcess"><span>{{ _("InProcess") }}</span></label>
+						<label><input type="radio" name="status" value="Recorded In ERP"><span>{{ _("Recorded In ERP") }}</span></label>
+						<label><input type="radio" name="status" value="All Transactions"><span>{{ _("All Transactions") }}</span></label>
+					</div>
+				</div>
+
+				<div class="upload-scope" id="upload-scope" hidden>
+					<span></span> <button class="btn" id="show-all-btn" type="button">{{ _("Show all") }}</button>
+				</div>
+
+				<div class="toolbar">
+					<div class="btn-group">
+						<button class="btn" data-export="copy">{{ _("Copy") }}</button>
+						<button class="btn" data-export="csv">{{ _("CSV") }}</button>
+						<button class="btn" data-export="excel">{{ _("Excel") }}</button>
+						<button class="btn" data-export="print">{{ _("Print") }}</button>
+					</div>
+					<label class="inline">{{ _("Show") }}
+						<select id="page-size"><option>15</option><option>25</option><option>50</option><option>100</option></select>
+						{{ _("entries") }}
+					</label>
+					<div class="spacer"></div>
+					<input type="search" id="search" placeholder="{{ _('Search RRN, TID, department…') }}">
+					{% if can_fetch %}
+					<button class="btn" id="fetch-btn" type="button">{{ _("Get ERP numbers") }}</button>
+					{% endif %}
+					{% if can_upload %}
+					<button class="btn btn-primary" id="upload-btn">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+						{{ _("Upload statement") }}
+					</button>
+					<input type="file" id="upload-file" accept=".csv,.xlsx" hidden>
+					{% endif %}
+				</div>
+
+				<div class="table-wrap">
+					<table id="txn-table">
+						<thead>
+							<tr></tr>
+							<tr class="filter-head"></tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+
+				<div class="table-footer">
+					<span id="info" class="muted"></span>
+					<nav class="pager" id="pager"></nav>
+				</div>
+			</section>
+
+			<section id="details-pane" hidden></section>
+		</div>
+	</main>
+
+	<div class="toast" id="toast" role="status"></div>
+
+	<script>
+		window.POS_TXN = { csrfToken: "{{ csrf_token }}" };
+	</script>
+	<script src="/assets/pos_recon/js/receipt_form.js?v={{ asset_version }}"></script>
+	<script src="/assets/pos_recon/js/transactions.js?v={{ asset_version }}"></script>
+</body>
+</html>

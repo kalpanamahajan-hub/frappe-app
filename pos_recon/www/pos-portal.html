@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{ _("QR & POS Receipt Portal") }}</title>
+	<link rel="icon" href="/assets/pos_recon/images/portal_logo.png">
+	<link rel="stylesheet" href="/assets/frappe/css/fonts/inter/inter.css">
+	<link rel="stylesheet" href="/assets/pos_recon/css/portal.css?v={{ asset_version }}">
+	<style>
+		main {
+			flex: 1; padding: 48px 24px;
+			background: radial-gradient(900px 400px at 100% 100%, #dbe6f8, transparent 70%);
+		}
+		.content { max-width: 720px; margin: 0 auto; }
+		h1 { font-size: 22px; font-weight: 700; color: var(--brand); margin: 0 0 4px; }
+		.subtitle { color: var(--muted); margin: 0 0 24px; }
+
+		.menu { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+		.menu a {
+			display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: #fff;
+			border: 1px solid var(--border); border-radius: 12px;
+			box-shadow: 0 2px 8px rgba(11, 47, 107, .06); border-left: 4px solid transparent;
+			transition: border-color .15s, box-shadow .15s, transform .15s;
+		}
+		.menu a:hover, .menu a:focus-visible { border-color: #c7d5f0; border-left-color: var(--accent); box-shadow: 0 8px 22px rgba(11, 47, 107, .14); transform: translateY(-1px); outline: none; }
+		.icon { width: 44px; height: 44px; border-radius: 10px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; flex: none; }
+		.label { font-weight: 600; font-size: 16px; color: var(--brand); }
+		.desc { color: var(--muted); font-size: 13px; }
+		.chevron { margin-left: auto; color: #94a3b8; transition: transform .15s, color .15s; }
+		.menu a:hover .chevron { transform: translateX(3px); color: var(--brand); }
+
+		.notice {
+			display: flex; gap: 12px; align-items: flex-start; margin-top: 32px; padding: 14px 16px;
+			background: var(--red-soft); border: 1px solid #fecaca; border-left: 4px solid var(--red);
+			border-radius: 8px; color: var(--red); font-weight: 500; font-size: 14px;
+		}
+		.notice svg { flex: none; margin-top: 1px; }
+
+		@media (max-width: 640px) {
+			main { padding: 28px 16px; }
+		}
+	</style>
+	{% include "pos_recon/templates/includes/embedded_mode.html" %}
+</head>
+<body>
+	{% set icons = {
+		"upload": '<path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+		"list": '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+		"receipt": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/>',
+		"masters": '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+		"data": '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'
+	} %}
+	{% include "pos_recon/templates/includes/portal_header.html" %}
+
+	<main>
+		<div class="content">
+			<h1>{{ _("What would you like to do?") }}</h1>
+			<p class="subtitle">{{ _("Choose an option to continue.") }}</p>
+
+			<ul class="menu">
+				{% for link in portal_links %}
+				<li>
+					<a href="{{ link.url }}">
+						<span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ icons[link.icon] }}</svg></span>
+						<span>
+							<span class="label">{{ link.label }}</span><br>
+							<span class="desc">{{ link.description }}</span>
+						</span>
+						<svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+					</a>
+				</li>
+				{% endfor %}
+			</ul>
+
+			<div class="notice" role="alert">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+				<span><strong>{{ _("Important:") }}</strong> {{ _("Do not process GST receipts from this interface. You may use this portal to record non-customer receipt in ERP only.") }}</span>
+			</div>
+		</div>
+	</main>
+
+	<footer>© IIT Bombay · {{ _("QR & POS Receipt Portal") }}</footer>
+</body>
+</html>

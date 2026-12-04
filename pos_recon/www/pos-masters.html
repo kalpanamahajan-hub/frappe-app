@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{ _("Manage And Add Masters") }}</title>
+	<link rel="icon" href="/assets/pos_recon/images/portal_logo.png">
+	<link rel="stylesheet" href="/assets/frappe/css/fonts/inter/inter.css">
+	<link rel="stylesheet" href="/assets/pos_recon/css/portal.css?v={{ asset_version }}">
+	<link rel="stylesheet" href="/assets/pos_recon/css/masters.css?v={{ asset_version }}">
+	{% include "pos_recon/templates/includes/embedded_mode.html" %}
+</head>
+<body>
+	{% include "pos_recon/templates/includes/portal_header.html" %}
+
+	<main>
+		<div class="content">
+			<h1>{{ _("Manage And Add Masters") }}</h1>
+			<nav class="tabs" id="master-tabs"></nav>
+
+			<section class="card">
+				<div class="toolbar">
+					<input type="search" id="search" placeholder="{{ _('Search…') }}">
+					<span id="count" class="muted"></span>
+					<button class="btn" id="add-btn" type="button">+ {{ _("Add") }}</button>
+				</div>
+				<div class="table-wrap"><table id="master-table"><thead></thead><tbody></tbody></table></div>
+			</section>
+		</div>
+	</main>
+
+	<div class="modal" id="modal" hidden>
+		<form class="dialog" id="master-form">
+			<h2 id="dialog-title"></h2>
+			<div id="dialog-fields" class="fields"></div>
+			<p id="dialog-error" class="error" role="alert"></p>
+			<div class="actions">
+				<button class="btn secondary" type="button" id="cancel-btn">{{ _("Cancel") }}</button>
+				<button class="btn" type="submit" id="save-btn">{{ _("Save") }}</button>
+			</div>
+		</form>
+	</div>
+	<div class="toast" id="toast" role="status"></div>
+
+	<footer>© IIT Bombay · {{ _("QR & POS Receipt Portal") }}</footer>
+
+	<script>window.POS_MASTERS = { csrfToken: "{{ csrf_token }}" };</script>
+	<script src="/assets/pos_recon/js/masters.js?v={{ asset_version }}"></script>
+</body>
+</html>
