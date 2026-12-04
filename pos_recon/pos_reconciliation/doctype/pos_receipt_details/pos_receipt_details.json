@@ -1,0 +1,183 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "field:rrn",
+ "creation": "2026-11-30 12:48:32.120291",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "rrn",
+  "doc_date",
+  "column_break_1",
+  "totalamount",
+  "section_break_1",
+  "ref_key_1",
+  "ref_key_2",
+  "column_break_2",
+  "ref_key_3",
+  "section_break_audit",
+  "updated_by",
+  "column_break_audit",
+  "updated_on"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "rrn",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "RRN",
+   "length": 15,
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "doc_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Document Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "totalamount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "References"
+  },
+  {
+   "fieldname": "ref_key_1",
+   "fieldtype": "Data",
+   "label": "Reference Key 1",
+   "length": 12
+  },
+  {
+   "fieldname": "ref_key_2",
+   "fieldtype": "Data",
+   "label": "Reference Key 2",
+   "length": 12
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ref_key_3",
+   "fieldtype": "Data",
+   "label": "Reference Key 3",
+   "length": 20
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_audit",
+   "fieldtype": "Section Break",
+   "label": "Audit"
+  },
+  {
+   "fieldname": "updated_by",
+   "fieldtype": "Data",
+   "label": "Updated By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_audit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "updated_on",
+   "fieldtype": "Datetime",
+   "label": "Updated On",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-30 12:48:32.120291",
+ "modified_by": "Administrator",
+ "module": "POS Reconciliation",
+ "name": "Pos Receipt Details",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "POS Root",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "POS Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "POS End User",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "POS Uploader",
+   "read": 1
+  },
+  {
+   "role": "POS Reports",
+   "read": 1,
+   "export": 1,
+   "report": 1
+  },
+  {
+   "role": "POS Report Uploader",
+   "read": 1,
+   "export": 1,
+   "report": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "doc_date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

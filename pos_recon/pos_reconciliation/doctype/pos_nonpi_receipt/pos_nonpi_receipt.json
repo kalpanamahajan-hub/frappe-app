@@ -1,0 +1,153 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "field:rrn",
+ "creation": "2026-11-30 12:48:32.198559",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "rrn",
+  "column_break_1",
+  "receivable_docno",
+  "receipt_docno",
+  "section_break_audit",
+  "last_updated_by",
+  "column_break_audit",
+  "last_updated_on"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "rrn",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "RRN",
+   "length": 15,
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "receivable_docno",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Receivable Document No",
+   "length": 20
+  },
+  {
+   "fieldname": "receipt_docno",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Receipt Document No",
+   "length": 20
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_audit",
+   "fieldtype": "Section Break",
+   "label": "Audit"
+  },
+  {
+   "fieldname": "last_updated_by",
+   "fieldtype": "Data",
+   "label": "Last Updated By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_audit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_updated_on",
+   "fieldtype": "Datetime",
+   "label": "Last Updated On",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-30 12:48:32.198559",
+ "modified_by": "Administrator",
+ "module": "POS Reconciliation",
+ "name": "Pos Nonpi Receipt",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "POS Root",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "POS Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "POS Uploader",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "POS End User",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "POS Reports",
+   "read": 1,
+   "export": 1,
+   "report": 1
+  },
+  {
+   "role": "POS Report Uploader",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "report": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

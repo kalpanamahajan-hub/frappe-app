@@ -1,0 +1,42 @@
+#details-pane { padding: 0 24px 28px; background: linear-gradient(180deg, var(--brand-soft), #fff 160px); }
+.receipt-tabs { display: flex; gap: 6px; margin: 0 -24px 18px; padding: 10px 24px 0; border-bottom: 1px solid var(--border); }
+.receipt-tab { padding: 8px 16px; border: 1px solid var(--border); border-bottom: 0; border-radius: 8px 8px 0 0; background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--brand); cursor: pointer; }
+.receipt-tab.active { background: var(--brand); border-color: var(--brand); color: #fff; cursor: default; }
+.receipt-title { text-align: center; margin: 4px 0 14px; font-size: 18px; color: var(--brand); }
+.receipt-meta { display: flex; justify-content: center; gap: 36px; margin-bottom: 10px; font-size: 14px; }
+.erp-note { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 13.5px; }
+.erp-note input { width: 190px; }
+
+.receipt-fields { max-width: 900px; margin: 0 auto; padding: 18px 22px 22px; background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 10px; }
+.receipt-fields legend { padding: 0 8px; font-weight: 600; color: var(--brand); font-size: 13px; }
+.form-grid { display: grid; grid-template-columns: max-content minmax(180px, 1fr) max-content minmax(180px, 1fr); gap: 10px 14px; align-items: center; font-size: 13.5px; }
+.form-grid label { text-align: right; color: var(--muted); font-weight: 500; }
+.form-grid input { width: 100%; max-width: 260px; }
+.hint { color: var(--red); font-size: 12px; margin-left: 4px; }
+
+.gl-table { width: 100%; margin-top: 22px; border: 1px solid var(--border); border-radius: 8px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+.gl-table th { font-size: 12.5px; }
+.gl-table td { padding: 8px 10px; }
+.gl-table select, .gl-table input { width: 100%; }
+.gl-table td:last-child, .gl-table th:last-child { width: 90px; }
+.link { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; color: var(--brand); text-decoration: underline; cursor: pointer; }
+.form-actions { margin-top: 16px; text-align: right; }
+
+@media (max-width: 720px) {
+	.form-grid { grid-template-columns: 1fr; }
+	.form-grid label { text-align: left; }
+}
+
+.receipt-fields input, .erp-note input {
+	font: inherit; font-size: 14px; height: 34px; padding: 0 12px; border: 1px solid transparent;
+	border-radius: 8px; background: var(--field); color: var(--text);
+}
+.receipt-fields input:focus, .erp-note input:focus { outline: 2px solid var(--accent); background: #fff; }
+.receipt-fields input[readonly] { background: #e8edf6; }
+.suggest-host { position: relative; }
+.suggest { position: absolute; top: 100%; left: 0; z-index: 20; min-width: 100%; max-width: 420px; margin: 2px 0 0; padding: 4px 0; list-style: none; max-height: 220px; overflow-y: auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 8px 20px rgba(15, 23, 42, .15); text-align: left; font-weight: 400; }
+.suggest[hidden] { display: none; }
+.suggest li { padding: 7px 10px; cursor: pointer; }
+.suggest li[data-name]:hover { background: #eef2ff; }
+.suggest small { color: var(--muted); margin-left: 6px; }
+.suggest .note { color: var(--muted); font-size: 12px; cursor: default; }

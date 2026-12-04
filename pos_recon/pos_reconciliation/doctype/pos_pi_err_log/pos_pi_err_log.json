@@ -1,0 +1,131 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "autoincrement",
+ "creation": "2026-11-30 12:48:32.277486",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "rrn",
+  "process_name",
+  "column_break_1",
+  "filename",
+  "err_recorded_on",
+  "section_break_1",
+  "err_text"
+ ],
+ "fields": [
+  {
+   "fieldname": "rrn",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "RRN",
+   "length": 15
+  },
+  {
+   "description": "Stored as process_name: 'process' is reserved in Frappe.",
+   "fieldname": "process_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Process",
+   "length": 20
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "filename",
+   "fieldtype": "Data",
+   "label": "File Name",
+   "length": 25
+  },
+  {
+   "default": "Now",
+   "fieldname": "err_recorded_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Error Recorded On"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "err_text",
+   "fieldtype": "Small Text",
+   "label": "Error Text",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-30 12:48:32.277486",
+ "modified_by": "Administrator",
+ "module": "POS Reconciliation",
+ "name": "Pos Pi Err Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "POS Root",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "POS Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "POS Reports",
+   "read": 1,
+   "export": 1,
+   "report": 1
+  },
+  {
+   "role": "POS Report Uploader",
+   "read": 1,
+   "export": 1,
+   "report": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

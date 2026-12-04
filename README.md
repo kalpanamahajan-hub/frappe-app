@@ -1,10 +1,33 @@
-# frappe-app
+### POS Reconciliation
 
-Frappe code for the QR & POS Receipt Portal (`pos_recon` app).
+POS terminal statement reconciliation and SAP posting
 
-- `pos_recon/templates/includes/embedded_mode.html`: embedded layout used when the portal runs inside Kinetic (theme listener, hide-header flag, back handler)
-- `pos_recon/www/`: portal pages (pos-portal, pos-masters, pos-transactions)
-- `pos_recon/templates/includes/upload_page.html`: upload page
-- `pos_recon/pos_reconciliation/portal_menu.py`: portal menu
+### Installation
 
-Copy into `apps/pos_recon/` of your Frappe bench.
+You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+
+```bash
+cd $PATH_TO_YOUR_BENCH
+bench get-app $URL_OF_THIS_REPO --branch develop
+bench install-app pos_recon
+```
+
+### Contributing
+
+This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+
+```bash
+cd apps/pos_recon
+pre-commit install
+```
+
+Pre-commit is configured to use the following tools for checking and formatting your code:
+
+- ruff
+- eslint
+- prettier
+- pyupgrade
+
+### License
+
+mit

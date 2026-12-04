@@ -1,0 +1,24 @@
+<header>
+	<div class="header-inner">
+		<div class="brand-left">
+			<div class="logo-placeholder">{{ _("Add Logo here") }}</div>
+			<div class="institute">
+				<span>भारतीय तंत्रज्ञान मुंबई</span>
+				<span>भारतीय प्रौद्योगिकी संस्थान मुंबई</span>
+				<span>Indian Institute of Technology Bombay</span>
+			</div>
+		</div>
+		<div class="brand-right">
+			<div class="portal-name">{{ _("QR & POS Receipt Portal") }}</div>
+			<nav class="user-bar">
+				<a href="/pos-portal">{{ _("Home") }}</a>
+				<span class="user-chip"><span class="avatar">{{ initials }}</span>{{ full_name }}</span>
+				<a href="/logout">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+					{{ _("Logout") }}
+				</a>
+			</nav>
+		</div>
+	</div>
+	<div class="accent-bar"></div>
+</header>

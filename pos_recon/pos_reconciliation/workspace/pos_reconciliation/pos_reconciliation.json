@@ -1,0 +1,221 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"head0000001\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eReconciliation\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"shor0000010\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"POS Reconciliation\", \"col\": 4}}, {\"id\": \"shor0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Receipts Not In Statement\", \"col\": 4}}, {\"id\": \"head0000002\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eDaily Work\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"shor0000020\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pos Recon\", \"col\": 3}}, {\"id\": \"shor0000021\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pos Receipt Details\", \"col\": 3}}, {\"id\": \"shor0000022\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pos Receipt Gl Entry\", \"col\": 3}}, {\"id\": \"shor0000023\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pos Nonpi Receipt\", \"col\": 3}}, {\"id\": \"head0000003\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eSetup\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"card0000030\", \"type\": \"card\", \"data\": {\"card_name\": \"Masters\", \"col\": 3}}, {\"id\": \"card0000031\", \"type\": \"card\", \"data\": {\"card_name\": \"Mapping\", \"col\": 3}}, {\"id\": \"card0000032\", \"type\": \"card\", \"data\": {\"card_name\": \"Users\", \"col\": 3}}, {\"id\": \"card0000033\", \"type\": \"card\", \"data\": {\"card_name\": \"SAP PI\", \"col\": 3}}]",
+ "creation": "2026-11-30 12:49:27.742193",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "money-coins-1",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "POS Reconciliation",
+ "link_type": "DocType",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Masters",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pos Dept Master",
+   "link_count": 0,
+   "link_to": "Pos Dept Master",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pos Tid Master",
+   "link_count": 0,
+   "link_to": "Pos Tid Master",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pos Sap Master",
+   "link_count": 0,
+   "link_to": "Pos Sap Master",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mapping",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pos Tid Dept Map",
+   "link_count": 0,
+   "link_to": "Pos Tid Dept Map",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pos Dept User Map",
+   "link_count": 0,
+   "link_to": "Pos Dept User Map",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Users",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pos System Users",
+   "link_count": 0,
+   "link_to": "Pos System Users",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pos System Roles",
+   "link_count": 0,
+   "link_to": "Pos System Roles",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "SAP PI",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pos Pi Outgoing",
+   "link_count": 0,
+   "link_to": "Pos Pi Outgoing",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pos Pi Err Log",
+   "link_count": 0,
+   "link_to": "Pos Pi Err Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Developer",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "POS Code Viewer",
+   "link_count": 0,
+   "link_to": "pos-code-viewer",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-30 12:49:27.742193",
+ "modified_by": "Administrator",
+ "module": "POS Reconciliation",
+ "name": "POS Reconciliation",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 0.0,
+ "shortcuts": [
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "POS Reconciliation",
+   "link_to": "POS Reconciliation",
+   "report_ref_doctype": "Pos Recon",
+   "type": "Report"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Receipts Not In Statement",
+   "link_to": "Receipts Not In Statement",
+   "report_ref_doctype": "Pos Receipt Details",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Pos Recon",
+   "link_to": "Pos Recon",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Pos Receipt Details",
+   "link_to": "Pos Receipt Details",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Pos Receipt Gl Entry",
+   "link_to": "Pos Receipt Gl Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Pos Nonpi Receipt",
+   "link_to": "Pos Nonpi Receipt",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "POS Reconciliation",
+ "type": "Workspace"
+}

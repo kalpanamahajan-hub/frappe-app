@@ -47,11 +47,13 @@
 						<input type="text" id="from-date" placeholder="{{ _('From') }}" aria-label="{{ _('From') }}">
 						<input type="text" id="to-date" placeholder="{{ _('To') }}" aria-label="{{ _('To') }}">
 						<select id="fy-select" aria-label="{{ _('Financial year') }}"><option value="">{{ _("Select FY Year") }}</option></select>
+						<div class="totals" id="totals" aria-label="{{ _('Transaction counts') }}"></div>
 					</div>
 					<div class="pills" id="status-filter">
 						<label><input type="radio" name="status" value="Pending" checked><span>{{ _("Pending") }}</span></label>
-						<label><input type="radio" name="status" value="InProcess"><span>{{ _("InProcess") }}</span></label>
-						<label><input type="radio" name="status" value="Recorded In ERP"><span>{{ _("Recorded In ERP") }}</span></label>
+						<label><input type="radio" name="status" value="Claimed"><span>{{ _("Claimed") }}</span></label>
+						<label><input type="radio" name="status" value="Sent to SAP"><span>{{ _("Sent to SAP") }}</span></label>
+						<label><input type="radio" name="status" value="Recorded In SAP"><span>{{ _("Recorded In SAP") }}</span></label>
 						<label><input type="radio" name="status" value="All Transactions"><span>{{ _("All Transactions") }}</span></label>
 					</div>
 				</div>
@@ -74,7 +76,7 @@
 					<div class="spacer"></div>
 					<input type="search" id="search" placeholder="{{ _('Search RRN, TID, department…') }}">
 					{% if can_fetch %}
-					<button class="btn" id="fetch-btn" type="button">{{ _("Get ERP numbers") }}</button>
+					<button class="btn" id="fetch-btn" type="button">{{ _("Ack SAP Doc Number") }}</button>
 					{% endif %}
 					{% if can_upload %}
 					<button class="btn btn-primary" id="upload-btn">

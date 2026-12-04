@@ -1,0 +1,26 @@
+{
+ "creation": "2026-12-02 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "code",
+ "idx": 0,
+ "modified": "2026-12-02 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "POS Reconciliation",
+ "name": "pos-code-viewer",
+ "owner": "Administrator",
+ "page_name": "pos-code-viewer",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "POS Root"
+  },
+  {
+   "role": "POS Admin"
+  }
+ ],
+ "standard": "Yes",
+ "title": "POS Code Viewer"
+}

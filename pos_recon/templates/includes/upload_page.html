@@ -37,12 +37,28 @@
 				<p class="status error">{{ _("You do not have permission to upload here.") }}</p>
 				{% endif %}
 			</section>
+
+			{% if upload.history %}
+			<section class="card history">
+				<h2>{{ _("Upload history") }}</h2>
+				<div class="table-wrap">
+					<table id="history-table">
+						<thead><tr>
+							<th>{{ _("Date") }}</th><th>{{ _("Time") }}</th><th>{{ _("Uploaded by") }}</th><th>{{ _("File name") }}</th>
+							<th class="num">{{ _("Rows in file") }}</th><th class="num">{{ _("New rows") }}</th><th class="num">{{ _("Rows added") }}</th><th class="num">{{ _("Already there") }}</th>
+						</tr></thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</section>
+			{% endif %}
 		</div>
 	</main>
 
 	<footer>© IIT Bombay · {{ _("QR & POS Receipt Portal") }}</footer>
 
 	<script>window.POS_UPLOAD = { csrfToken: "{{ csrf_token }}", method: "{{ upload.method }}", redirect: "{{ upload.redirect or '' }}" };</script>
+	{% if upload.history %}<script src="/assets/pos_recon/js/upload_history.js?v={{ asset_version }}"></script>{% endif %}
 	<script src="/assets/pos_recon/js/upload.js?v={{ asset_version }}"></script>
 </body>
 </html>

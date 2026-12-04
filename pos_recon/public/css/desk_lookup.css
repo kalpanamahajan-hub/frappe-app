@@ -1,0 +1,6 @@
+.control-input-wrapper { position: relative; }
+.pos-lookup-list { position: absolute; top: 100%; left: 0; right: 0; z-index: 30; margin: 2px 0 0; padding: 4px 0; list-style: none; max-height: 240px; overflow-y: auto; background: var(--card-bg, #fff); border: 1px solid var(--border-color, #d1d8dd); border-radius: 6px; box-shadow: var(--shadow-md, 0 8px 20px rgba(15, 23, 42, .15)); }
+.pos-lookup-list[hidden] { display: none; }
+.pos-lookup-list li { padding: 6px 10px; cursor: pointer; }
+.pos-lookup-list li[data-code]:hover { background: var(--control-bg, #f3f3f3); }
+.pos-lookup-list .note { color: var(--text-muted); font-size: 12px; cursor: default; }

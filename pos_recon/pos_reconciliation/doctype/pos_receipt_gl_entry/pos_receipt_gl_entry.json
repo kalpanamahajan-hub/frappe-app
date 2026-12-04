@@ -1,0 +1,177 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "autoincrement",
+ "creation": "2026-11-30 12:48:32.155315",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "rrn",
+  "crdr",
+  "amount",
+  "column_break_1",
+  "sapgl",
+  "sappc",
+  "sapcustomerid",
+  "sapreference",
+  "section_break_audit",
+  "updated_by",
+  "column_break_audit",
+  "updated_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "rrn",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "RRN",
+   "options": "Pos Receipt Details",
+   "reqd": 1
+  },
+  {
+   "fieldname": "crdr",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Cr/Dr",
+   "length": 2,
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sapgl",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "SAP GL",
+   "options": "Pos Sap Master"
+  },
+  {
+   "fieldname": "sappc",
+   "fieldtype": "Link",
+   "label": "SAP Profit Center",
+   "options": "Pos Sap Master"
+  },
+  {
+   "fieldname": "sapcustomerid",
+   "fieldtype": "Data",
+   "label": "SAP Customer ID",
+   "length": 20
+  },
+  {
+   "fieldname": "sapreference",
+   "fieldtype": "Data",
+   "label": "SAP Reference",
+   "length": 30
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_audit",
+   "fieldtype": "Section Break",
+   "label": "Audit"
+  },
+  {
+   "fieldname": "updated_by",
+   "fieldtype": "Data",
+   "label": "Updated By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_audit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "updated_on",
+   "fieldtype": "Datetime",
+   "label": "Updated On",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-30 12:48:32.155315",
+ "modified_by": "Administrator",
+ "module": "POS Reconciliation",
+ "name": "Pos Receipt Gl Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "POS Root",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "POS Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "POS End User",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "POS Uploader",
+   "read": 1
+  },
+  {
+   "role": "POS Reports",
+   "read": 1,
+   "export": 1,
+   "report": 1
+  },
+  {
+   "role": "POS Report Uploader",
+   "read": 1,
+   "export": 1,
+   "report": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
